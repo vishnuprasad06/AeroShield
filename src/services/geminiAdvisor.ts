@@ -48,8 +48,48 @@ export interface AdvisorReply {
 }
 
 export function getConfiguredApiKey(): string {
+  try {
+    const localKey = localStorage.getItem('aeroshield_gemini_key');
+    if (typeof localKey === 'string' && localKey.trim()) {
+      return localKey.trim();
+    }
+  } catch {}
+
   const raw = import.meta.env.VITE_GEMINI_API_KEY;
   return typeof raw === 'string' ? raw.trim() : '';
+}
+
+export function getApiKeySource(): 'env' | 'local' | 'none' {
+  try {
+    const localKey = localStorage.getItem('aeroshield_gemini_key');
+    if (typeof localKey === 'string' && localKey.trim()) {
+      return 'local';
+    }
+  } catch {}
+
+  const raw = import.meta.env.VITE_GEMINI_API_KEY;
+  if (typeof raw === 'string' && raw.trim()) {
+    return 'env';
+  }
+
+  return 'none';
+}
+
+export function setLocalApiKey(key: string): void {
+  try {
+    const clean = key.trim();
+    if (clean) {
+      localStorage.setItem('aeroshield_gemini_key', clean);
+    } else {
+      localStorage.removeItem('aeroshield_gemini_key');
+    }
+  } catch {}
+}
+
+export function clearLocalApiKey(): void {
+  try {
+    localStorage.removeItem('aeroshield_gemini_key');
+  } catch {}
 }
 
 export function buildGeminiSystemInstruction(state: AppState): string {

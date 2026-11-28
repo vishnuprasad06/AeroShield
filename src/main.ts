@@ -53,10 +53,13 @@ import {
   type LiveCityFetchOutcome
 } from './services/airQuality';
 import {
+  clearLocalApiKey,
   fetchGeminiAdvice,
   generateOfflineReply,
+  getApiKeySource,
   getConfiguredApiKey,
-  getWelcomeGreeting
+  getWelcomeGreeting,
+  setLocalApiKey
 } from './services/geminiAdvisor';
 import {
   generatePledgeCertificateCanvas,
@@ -1255,12 +1258,73 @@ function bindEvents(): void {
 
   getRequiredElement('backHomeBtn').addEventListener('click', () => switchTab('overview'));
   window.addEventListener('hashchange', () => switchTab(resolveTabFromHash(), true));
+
+  const apiKeyModal = getRequiredElement('apiKeyModal');
+  const apiKeyInput = getRequiredElement<HTMLInputElement>('apiKeyInput');
+
+  getRequiredElement('apiKeyModalBtn').addEventListener('click', () => {
+    updateApiKeyStatusUi();
+    const currentKey = getConfiguredApiKey();
+    apiKeyInput.value = currentKey ? currentKey.slice(0, 6) + '...' + currentKey.slice(-4) : '';
+    apiKeyModal.classList.remove('hidden');
+    apiKeyModal.classList.add('flex');
+  });
+
+  const closeApiKeyModal = () => {
+    apiKeyModal.classList.add('hidden');
+    apiKeyModal.classList.remove('flex');
+    apiKeyInput.value = '';
+  };
+
+  getRequiredElement('closeApiKeyModalBtn').addEventListener('click', closeApiKeyModal);
+  getRequiredElement('cancelApiKeyBtn').addEventListener('click', closeApiKeyModal);
+
+  getRequiredElement('saveApiKeyBtn').addEventListener('click', () => {
+    const entered = apiKeyInput.value.trim();
+    if (entered && !entered.includes('...')) {
+      setLocalApiKey(entered);
+      updateApiKeyStatusUi();
+      closeApiKeyModal();
+      showToast('Gemini API key saved to browser!');
+      initWelcomeChat();
+      renderChat();
+    } else {
+      closeApiKeyModal();
+    }
+  });
+
+  getRequiredElement('clearApiKeyBtn').addEventListener('click', () => {
+    clearLocalApiKey();
+    updateApiKeyStatusUi();
+    apiKeyInput.value = '';
+    showToast('Local API key cleared.');
+    initWelcomeChat();
+    renderChat();
+  });
+}
+
+function updateApiKeyStatusUi(): void {
+  const dot = document.getElementById('apiKeyStatusDot');
+  const sourceLabel = document.getElementById('activeKeySourceLabel');
+  if (!dot) return;
+  const src = getApiKeySource();
+  if (src === 'env') {
+    dot.className = 'h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-emerald-200';
+    if (sourceLabel) sourceLabel.innerHTML = '<span class="text-emerald-700">Active (Vercel / .env)</span>';
+  } else if (src === 'local') {
+    dot.className = 'h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-emerald-200';
+    if (sourceLabel) sourceLabel.innerHTML = '<span class="text-emerald-700">Active (Browser LocalStorage)</span>';
+  } else {
+    dot.className = 'h-2 w-2 rounded-full bg-slate-300';
+    if (sourceLabel) sourceLabel.innerHTML = '<span class="text-slate-500">Not Set (Offline Helper Active)</span>';
+  }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
   warmUpSpeechVoices();
   renderPledgeChips();
   renderLucideIcons();
+  updateApiKeyStatusUi();
   initWelcomeChat();
   bindEvents();
   updateAll();

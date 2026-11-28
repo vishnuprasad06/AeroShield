@@ -39,6 +39,12 @@
           <option value="mr">MR • मराठी</option>
         </select>
 
+        <!-- API Key Status & Modal Button • Built with anti gravity By Vishnu Prasad -->
+        <button type="button" id="apiKeyModalBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus:outline-none" title="Configure Google Gemini API Key">
+          <span id="apiKeyStatusDot" class="h-2 w-2 rounded-full bg-slate-400"></span>
+          <span class="hidden sm:inline">API Key</span>
+        </button>
+
         <!-- Desktop Navigation Tabs (6 Primary Tabs) • Built with anti gravity By Vishnu Prasad -->
         <nav class="hidden items-center gap-1 rounded-xl bg-slate-100 p-1 md:flex" aria-label="Primary">
           <button type="button" data-tab="overview" class="nav-tab tab-active flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold transition">
@@ -765,6 +771,58 @@
       </div>
     </footer>
   </main>
+
+  <!-- Google Gemini API Key Modal • Built with anti gravity By Vishnu Prasad -->
+  <div id="apiKeyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-6">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+            <i data-lucide="sparkles" class="h-4 w-4"></i>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Google Gemini API Key</h3>
+        </div>
+        <button type="button" id="closeApiKeyModalBtn" class="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600" aria-label="Close modal">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <p class="text-xs leading-relaxed text-slate-600">
+          AeroShield AI connects with Google Gemini to provide customized clean-air advice in 7 languages.
+        </p>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-slate-700">Active Key Status:</span>
+            <span id="activeKeySourceLabel" class="font-bold text-slate-600">Checking...</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="apiKeyInput" class="mb-1 block text-xs font-semibold text-slate-700">Gemini API Key</label>
+          <input id="apiKeyInput" type="password" placeholder="AIzaSy... or paste key here" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 font-mono text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none" />
+          <p class="mt-1.5 text-[11px] text-slate-500">
+            Saved keys stay locally in your browser's <code class="rounded bg-slate-100 px-1 py-0.5 text-[10px] text-emerald-800">localStorage</code> and are only transmitted directly to Google's official Gemini endpoint.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
+        <button type="button" id="clearApiKeyBtn" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100">
+          Clear Key
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="cancelApiKeyBtn" class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100">
+            Close
+          </button>
+          <button type="button" id="saveApiKeyBtn" class="rounded-xl bg-slate-900 px-4 py-1.5 text-xs font-bold text-white transition hover:bg-slate-800">
+            Save Key
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Fixed Mobile Bottom Navigation Bar (5 Everyday Tabs) -->
   <nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white/95 py-1.5 backdrop-blur-md md:hidden" aria-label="Mobile Navigation">
