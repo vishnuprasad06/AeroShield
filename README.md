@@ -66,9 +66,10 @@
 
 ### Installation
 ```bash
-git clone https://github.com/vishnuprasad06/AeroShield.git
 # Clone or navigate to the workspace
-cd "Challenge 6"
+git clone https://github.com/vishnuprasad06/AeroShield.git
+
+
 
 # Install dependencies
 npm install
