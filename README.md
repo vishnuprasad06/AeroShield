@@ -66,7 +66,7 @@
 
 ### Installation
 ```bash
-# git clone https://github.com/vishnuprasad06/AeroShield.git
+git clone https://github.com/vishnuprasad06/AeroShield.git
 # Clone or navigate to the workspace
 cd "Challenge 6"
 
