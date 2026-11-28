@@ -89,4 +89,21 @@ describe('Speech Synthesis Voice & Formatting Engine', () => {
     await speakWithElegantFemaleVoice('Test failure recovery', 'en-IN', { onEnd });
     expect(onEnd).toHaveBeenCalled();
   });
+
+  it('waits for voiceschanged event if voices are not loaded initially', async () => {
+    let voiceCall = 0;
+    const synth = window.speechSynthesis;
+    vi.spyOn(synth, 'getVoices').mockImplementation(() => {
+      voiceCall++;
+      if (voiceCall === 1) return [];
+      return [
+        { name: 'Google UK English Female', lang: 'en-GB', default: true, localService: false, voiceURI: 'v1' } as SpeechSynthesisVoice
+      ];
+    });
+
+    const onStart = vi.fn();
+    const speakPromise = speakWithElegantFemaleVoice('Testing voices changed event', 'en-IN', { onStart });
+    await speakPromise;
+    expect(synth.speak).toHaveBeenCalled();
+  });
 });

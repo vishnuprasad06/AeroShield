@@ -27,10 +27,10 @@ export default defineConfig({
         'tailwind.config.js'
       ],
       thresholds: {
-        lines: 85,
-        functions: 85,
-        branches: 70,
-        statements: 85
+        lines: 90,
+        functions: 90,
+        branches: 75,
+        statements: 90
       }
     }
   }

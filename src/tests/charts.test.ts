@@ -75,4 +75,14 @@ describe('Chart.js Visualizations & Timeline Generator', () => {
     expect(series.summary.safestPm).toBe(95);
     expect(series.summary.safestLabel).toBe('6 PM');
   });
+
+  it('updates existing charts when called consecutively without re-initialization failure', () => {
+    const state1 = createMockAppState({ outdoorPm25: 140 });
+    renderCharts(state1);
+
+    const state2 = createMockAppState({ outdoorPm25: 240 });
+    const summary2 = renderCharts(state2);
+    expect(summary2).toBeDefined();
+    expect(summary2.peakPm).toBeGreaterThanOrEqual(summary2.safestPm);
+  });
 });

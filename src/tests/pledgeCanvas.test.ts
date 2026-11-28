@@ -89,6 +89,14 @@ describe('Clean-Air Pledge Certificate Canvas Generator (1080x1080)', () => {
     expect(card.dataUrl).toBeTruthy();
   });
 
+  it('renders certificate with multi-line pledge text and wraps lines properly', async () => {
+    const state = createMockAppState();
+    const longPledge = 'This is an extensive multi-sentence clean-air pledge committing our family to maintain True HEPA H13 filtration, use electric induction stoves, switch peak commute to public transit, eliminate waste burning, and plant native trees every year.';
+    const card = await generatePledgeCertificateCanvas(state, 'Rajesh Kumar', longPledge);
+    expect(card.dataUrl).toBeTruthy();
+    expect(card.pledgeText).toBe(longPledge);
+  });
+
   it('triggers download for generated certificate card', () => {
     const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
 
@@ -149,5 +157,23 @@ describe('Clean-Air Pledge Certificate Canvas Generator (1080x1080)', () => {
 
     await sharePledgeCertificate(state, card);
     expect(clickSpy).toHaveBeenCalled();
+  });
+
+  it('renders certificate card with portrait photo data URL', async () => {
+    const state = createMockAppState({
+      cityId: 'bengaluru',
+      pledgePhotoDataUrl: 'data:image/png;base64,portrait_photo'
+    });
+    const card = await generatePledgeCertificateCanvas(state, 'Priya S', 'Clean air pledge');
+    expect(card.dataUrl).toBeTruthy();
+  });
+
+  it('renders certificate card smoothly even when user photo fails to load', async () => {
+    const state = createMockAppState({
+      cityId: 'bengaluru',
+      pledgePhotoDataUrl: 'data:image/png;base64,error-fail'
+    });
+    const card = await generatePledgeCertificateCanvas(state, 'Priya S', 'Clean air pledge');
+    expect(card.dataUrl).toBeTruthy();
   });
 });

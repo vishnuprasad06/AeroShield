@@ -303,4 +303,58 @@ describe('Live Telemetry & Geocoding Integration', () => {
     // Restore
     Object.assign(navigator, { geolocation: origGeo });
   });
+
+  it('handles custom location with fallback when customCityName is empty', () => {
+    const state = createMockAppState({ cityId: 'custom', customCityName: '' });
+    expect(getCityDisplayName(state)).toBe('Custom Location');
+  });
+
+  it('handles geocoding result without admin1 region', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      const u = String(url);
+      if (u.includes('geocoding-api')) {
+        return {
+          ok: true,
+          json: async () => ({
+            results: [{ name: 'Singapore', latitude: 1.3521, longitude: 103.8198 }]
+          })
+        } as Response;
+      }
+      if (u.includes('air-quality-api')) {
+        return {
+          ok: true,
+          json: async () => ({
+            hourly: {
+              time: Array.from({ length: 24 }, (_, i) => `2026-11-29T${String(i).padStart(2, '0')}:00`),
+              pm2_5: Array(24).fill(25)
+            }
+          })
+        } as Response;
+      }
+      return { ok: false } as Response;
+    });
+
+    const result = await fetchLiveCityAqi('Singapore');
+    expect(result.ok).toBe(true);
+    expect(result.cityLabel).toBe('Singapore');
+  });
+
+  it('handles air quality API failure response in fetchLiveCityAqi', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      const u = String(url);
+      if (u.includes('geocoding-api')) {
+        return {
+          ok: true,
+          json: async () => ({
+            results: [{ name: 'TestCity', latitude: 10, longitude: 20 }]
+          })
+        } as Response;
+      }
+      return { ok: false, status: 500 } as Response;
+    });
+
+    const result = await fetchLiveCityAqi('TestCity');
+    expect(result.ok).toBe(false);
+    expect(result.errorReason).toBe('network');
+  });
 });

@@ -237,4 +237,37 @@ describe('Gemini Advisor Service & API Key Security', () => {
     await expect(fetchGeminiAdvice(state, 'Bad request test', false, [])).rejects.toThrow();
     expect(callCount).toBe(1);
   });
+
+  it('handles clearing local API key by passing empty string', () => {
+    setLocalApiKey('temporary-key');
+    expect(getConfiguredApiKey()).toBe('temporary-key');
+    setLocalApiKey('   ');
+    expect(localStorage.getItem('aeroshield_gemini_key')).toBeNull();
+  });
+
+  it('reports source as none when no key is set', () => {
+    localStorage.clear();
+    const origEnv = import.meta.env.VITE_GEMINI_API_KEY;
+    (import.meta.env as any).VITE_GEMINI_API_KEY = '';
+    expect(getApiKeySource()).toBe('none');
+    (import.meta.env as any).VITE_GEMINI_API_KEY = origEnv;
+  });
+
+  it('aborts active request when a new advice request is initiated', async () => {
+    const state = createMockAppState();
+    const mockAbort = vi.fn();
+    state.activeAiAbortController = { abort: mockAbort } as unknown as AbortController;
+    localStorage.setItem('aeroshield_gemini_key', 'test-key');
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        candidates: [{ content: { parts: [{ text: 'Here is fresh clean air advice.' }] } }]
+      })
+    } as Response);
+
+    const advice = await fetchGeminiAdvice(state, 'What are tips for Delhi?', false, []);
+    expect(mockAbort).toHaveBeenCalled();
+    expect(advice).toContain('fresh clean air advice');
+  });
 });

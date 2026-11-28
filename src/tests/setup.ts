@@ -20,10 +20,18 @@ beforeAll(() => {
   // Mock window.scrollTo
   window.scrollTo = vi.fn();
 
+  // Mock ResizeObserver for Chart.js responsive sizing in JSDOM
+  (globalThis as unknown as { ResizeObserver: unknown }).ResizeObserver = class ResizeObserver {
+    observe = vi.fn();
+    unobserve = vi.fn();
+    disconnect = vi.fn();
+  };
+
   // Mock HTMLCanvasElement 2D context
-  HTMLCanvasElement.prototype.getContext = vi.fn().mockImplementation((contextId: string) => {
+  HTMLCanvasElement.prototype.getContext = vi.fn().mockImplementation(function (this: HTMLCanvasElement, contextId: string) {
     if (contextId === '2d') {
       return {
+        canvas: this,
         fillRect: vi.fn(),
         clearRect: vi.fn(),
         getImageData: vi.fn(() => ({ data: new Uint8ClampedArray(4) })),
@@ -56,7 +64,6 @@ beforeAll(() => {
         createLinearGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
         createRadialGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
         createPattern: vi.fn(),
-        canvas: document.createElement('canvas'),
       } as unknown as CanvasRenderingContext2D;
     }
     return null;
@@ -83,7 +90,15 @@ beforeAll(() => {
     set src(val: string) {
       this._src = val;
       setTimeout(() => {
-        if (this.onload) this.onload();
+        if (val.includes('error-fail') && this.onerror) {
+          this.onerror();
+        } else if (this.onload) {
+          if (val.includes('portrait')) {
+            this.naturalWidth = 150;
+            this.naturalHeight = 300;
+          }
+          this.onload();
+        }
       }, 0);
     }
   }
