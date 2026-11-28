@@ -949,6 +949,7 @@ function bindEvents(): void {
   getRequiredElement<HTMLSelectElement>('langSelect').addEventListener('change', e => {
     cancelPendingAiRequest();
     state.lang = (e.currentTarget as HTMLSelectElement).value as LanguageCode;
+    document.documentElement.lang = state.lang;
     initWelcomeChat();
     updateAll();
   });
@@ -1261,20 +1262,35 @@ function bindEvents(): void {
 
   const apiKeyModal = getRequiredElement('apiKeyModal');
   const apiKeyInput = getRequiredElement<HTMLInputElement>('apiKeyInput');
+  const apiKeyModalBtn = getRequiredElement('apiKeyModalBtn');
 
-  getRequiredElement('apiKeyModalBtn').addEventListener('click', () => {
+  apiKeyModalBtn.addEventListener('click', () => {
     updateApiKeyStatusUi();
     const currentKey = getConfiguredApiKey();
     apiKeyInput.value = currentKey ? currentKey.slice(0, 6) + '...' + currentKey.slice(-4) : '';
     apiKeyModal.classList.remove('hidden');
     apiKeyModal.classList.add('flex');
+    window.setTimeout(() => apiKeyInput.focus(), 60);
   });
 
   const closeApiKeyModal = () => {
     apiKeyModal.classList.add('hidden');
     apiKeyModal.classList.remove('flex');
     apiKeyInput.value = '';
+    apiKeyModalBtn.focus();
   };
+
+  apiKeyModal.addEventListener('click', e => {
+    if (e.target === apiKeyModal) {
+      closeApiKeyModal();
+    }
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !apiKeyModal.classList.contains('hidden')) {
+      closeApiKeyModal();
+    }
+  });
 
   getRequiredElement('closeApiKeyModalBtn').addEventListener('click', closeApiKeyModal);
   getRequiredElement('cancelApiKeyBtn').addEventListener('click', closeApiKeyModal);
@@ -1321,6 +1337,7 @@ function updateApiKeyStatusUi(): void {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.lang = state.lang;
   warmUpSpeechVoices();
   renderPledgeChips();
   renderLucideIcons();

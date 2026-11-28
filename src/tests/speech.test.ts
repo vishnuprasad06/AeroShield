@@ -70,4 +70,23 @@ describe('Speech Synthesis Voice & Formatting Engine', () => {
     await speakWithElegantFemaleVoice('   ', 'en-IN', { onEnd });
     expect(onEnd).toHaveBeenCalled();
   });
+
+  it('selectElegantFemaleVoice penalizes male voice hints', () => {
+    const maleVoice = [
+      { name: 'Microsoft David Male', lang: 'en-US', default: false, localService: true, voiceURI: 'david-male' }
+    ] as unknown as SpeechSynthesisVoice[];
+
+    const result = selectElegantFemaleVoice(maleVoice, 'en-US');
+    expect(result.matchedFemale).toBe(false);
+  });
+
+  it('speakWithElegantFemaleVoice safely triggers onEnd when speech throws', async () => {
+    vi.spyOn(window.speechSynthesis, 'speak').mockImplementation(() => {
+      throw new Error('Synthesis failure');
+    });
+
+    const onEnd = vi.fn();
+    await speakWithElegantFemaleVoice('Test failure recovery', 'en-IN', { onEnd });
+    expect(onEnd).toHaveBeenCalled();
+  });
 });

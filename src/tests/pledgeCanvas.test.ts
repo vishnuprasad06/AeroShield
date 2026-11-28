@@ -115,4 +115,39 @@ describe('Clean-Air Pledge Certificate Canvas Generator (1080x1080)', () => {
     await sharePledgeCertificate(state, card);
     expect(shareSpy).toHaveBeenCalled();
   });
+
+  it('sharePledgeCertificate triggers direct download when card.blob is null', async () => {
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const state = createMockAppState();
+    const card: PledgeCardAsset = {
+      dataUrl: 'data:image/png;base64,mockPngData',
+      blob: null,
+      fileName: 'AeroShield_Pledge_NoBlob.png',
+      fullName: 'Citizen',
+      pledgeText: 'Pledge text'
+    };
+
+    await sharePledgeCertificate(state, card);
+    expect(clickSpy).toHaveBeenCalled();
+  });
+
+  it('sharePledgeCertificate falls back to download when Web Share throws', async () => {
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    Object.assign(navigator, {
+      share: vi.fn().mockRejectedValue(new Error('Share error')),
+      canShare: () => true
+    });
+
+    const state = createMockAppState();
+    const card: PledgeCardAsset = {
+      dataUrl: 'data:image/png;base64,mockPngData',
+      blob: new Blob(['fake_png'], { type: 'image/png' }),
+      fileName: 'AeroShield_Pledge_Fallback.png',
+      fullName: 'Citizen',
+      pledgeText: 'Pledge text'
+    };
+
+    await sharePledgeCertificate(state, card);
+    expect(clickSpy).toHaveBeenCalled();
+  });
 });

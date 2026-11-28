@@ -99,6 +99,15 @@ describe('Clean-Air Content, Educational Modules & Science Baseline', () => {
     };
     const tailored4 = getTailoredAlternatives(state4);
     expect(tailored4.length).toBeGreaterThan(0);
+
+    // Test specific city regional transit strings (Mumbai, Bengaluru, Kolkata, Chennai)
+    const citiesToTest = ['mumbai', 'bengaluru', 'kolkata', 'chennai'] as const;
+    for (const cityId of citiesToTest) {
+      const cityState = { ...state1, cityId, commute: 'car' as const };
+      const cityTailored = getTailoredAlternatives(cityState);
+      const metroAlt = cityTailored.find(a => a.id === 'metro_shift');
+      expect(metroAlt?.title).toBeTruthy();
+    }
   });
 
   it('creates community pledges with positive impact descriptions', () => {

@@ -186,4 +186,55 @@ describe('Gemini Advisor Service & API Key Security', () => {
     );
     vi.unstubAllEnvs();
   });
+
+  it('builds multi-turn chat contents history with alternating user and model turns', () => {
+    const history = [
+      { role: 'user' as const, text: 'Hello', isLoading: false },
+      { role: 'ai' as const, text: 'Hi! How can I help?', isLoading: false },
+      { role: 'user' as const, text: 'Is it safe to jog?', isLoading: false },
+      { role: 'ai' as const, text: 'Air is moderate right now.', isLoading: false }
+    ];
+
+    const contents = buildGeminiContents('What about afternoon?', true, history);
+    expect(contents.length).toBeGreaterThan(1);
+    expect(contents[contents.length - 1]?.parts[0]?.text).toBe('What about afternoon?');
+  });
+
+  it('fails over to secondary model when primary model returns 503 service unavailable', async () => {
+    localStorage.setItem('aeroshield_gemini_key', 'mock-valid-gemini-key');
+    let callCount = 0;
+
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
+      callCount++;
+      if (callCount === 1) {
+        return { ok: false, status: 503 } as Response;
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [{ content: { parts: [{ text: 'Response from secondary model' }] } }]
+        })
+      } as Response;
+    });
+
+    const state = createMockAppState();
+    const reply = await fetchGeminiAdvice(state, 'Test failover', false, []);
+    expect(reply).toBe('Response from secondary model');
+    expect(callCount).toBe(2);
+  });
+
+  it('throws immediately on non-retryable 400 bad request without cycling models', async () => {
+    localStorage.setItem('aeroshield_gemini_key', 'mock-valid-gemini-key');
+    let callCount = 0;
+
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
+      callCount++;
+      return { ok: false, status: 400 } as Response;
+    });
+
+    const state = createMockAppState();
+    await expect(fetchGeminiAdvice(state, 'Bad request test', false, [])).rejects.toThrow();
+    expect(callCount).toBe(1);
+  });
 });

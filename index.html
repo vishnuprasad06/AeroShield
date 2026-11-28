@@ -5,7 +5,7 @@
   <!-- Built with anti gravity By Vishnu Prasad -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://get.geojs.io https://generativelanguage.googleapis.com; media-src 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://get.geojs.io https://generativelanguage.googleapis.com; media-src 'self';" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>AeroShield AI - Everyday Clean-Air Guide</title>
@@ -17,8 +17,13 @@
 </head>
 <body class="min-h-screen overflow-x-hidden antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
+  <!-- Accessible Skip Navigation Link • WCAG 2.2 AA -->
+  <a href="#mainContent" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-emerald-600 focus:px-4 focus:py-2.5 focus:text-xs focus:font-bold focus:text-white focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-emerald-400">
+    Skip to main clean-air content
+  </a>
+
   <!-- Toast Banner • Built with anti gravity By Vishnu Prasad -->
-  <div id="toastBanner" class="pointer-events-none fixed bottom-20 left-1/2 z-50 hidden -translate-x-1/2 whitespace-nowrap rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-lg md:bottom-5 md:left-auto md:right-5 md:translate-x-0"></div>
+  <div id="toastBanner" role="status" aria-live="polite" class="pointer-events-none fixed bottom-20 left-1/2 z-50 hidden -translate-x-1/2 whitespace-nowrap rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-lg md:bottom-5 md:left-auto md:right-5 md:translate-x-0"></div>
 
   <!-- Top Header • Built with anti gravity By Vishnu Prasad -->
   <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
@@ -80,7 +85,7 @@
     </div>
   </header>
 
-  <main class="mx-auto max-w-7xl px-3 py-4 pb-24 sm:px-6 md:py-6 md:pb-8">
+  <main id="mainContent" class="mx-auto max-w-7xl px-3 py-4 pb-24 sm:px-6 md:py-6 md:pb-8">
 
     <!-- Sub-page Breadcrumb Header -->
     <div id="subpageBreadcrumbBar" class="mb-5 hidden flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm sm:px-5">
@@ -106,7 +111,7 @@
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
                 <h2 id="profileHeading" data-i18n="profileHeading" class="text-xs font-bold text-slate-800 sm:text-sm">Your Location &amp; Home Setup</h2>
-                <span id="liveStatusPill" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600 sm:text-[11px]">Checking location...</span>
+                <span id="liveStatusPill" aria-live="polite" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600 sm:text-[11px]">Checking location...</span>
               </div>
               <p id="mobileProfileSummary" class="truncate text-[11px] text-slate-500 md:hidden">Delhi NCR • 163 µg/m³ • Kids &amp; Elderly</p>
             </div>

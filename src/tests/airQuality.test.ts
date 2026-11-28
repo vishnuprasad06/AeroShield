@@ -258,4 +258,49 @@ describe('Live Telemetry & Geocoding Integration', () => {
     expect(result.cityLabel).toContain('New Delhi');
     expect(result.pm25).toBeGreaterThan(0);
   });
+
+  it('fetchLiveCityAqi handles network fetch failure gracefully', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Fetch failed'));
+    const result = await fetchLiveCityAqi('Pune');
+    expect(result.ok).toBe(false);
+    expect(result.errorReason).toBe('network');
+  });
+
+  it('autoDetectLiveCityAqi falls back to GeoIP when geolocation is unsupported', async () => {
+    // Delete geolocation to simulate unsupported browser
+    const origGeo = navigator.geolocation;
+    delete (navigator as any).geolocation;
+
+    const mockGeoIp = {
+      city: 'Pune',
+      region: 'Maharashtra',
+      latitude: '18.5204',
+      longitude: '73.8567'
+    };
+
+    const mockAirQuality = {
+      hourly: {
+        time: Array.from({ length: 24 }, (_, i) => `2026-11-29T${String(i).padStart(2, '0')}:00`),
+        pm2_5: Array(24).fill(65)
+      }
+    };
+
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      const u = String(url);
+      if (u.includes('geo.json')) {
+        return { ok: true, json: async () => mockGeoIp } as Response;
+      }
+      if (u.includes('air-quality-api')) {
+        return { ok: true, json: async () => mockAirQuality } as Response;
+      }
+      return { ok: false, status: 404 } as Response;
+    });
+
+    const result = await autoDetectLiveCityAqi();
+    expect(result.ok).toBe(true);
+    expect(result.cityLabel).toContain('Pune');
+
+    // Restore
+    Object.assign(navigator, { geolocation: origGeo });
+  });
 });

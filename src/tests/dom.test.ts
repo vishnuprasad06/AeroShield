@@ -97,4 +97,29 @@ describe('DOM & Security Sanitization Utilities', () => {
     await copyTextToClipboard('Fallback Text');
     expect(document.execCommand).toHaveBeenCalledWith('copy');
   });
+
+  it('copyTextToClipboard displays Copy failed toast when execCommand throws', async () => {
+    Object.assign(navigator, {
+      clipboard: {
+        writeText: vi.fn().mockRejectedValue(new Error('Permission denied'))
+      }
+    });
+
+    document.execCommand = vi.fn().mockImplementation(() => {
+      throw new Error('execCommand disabled');
+    });
+
+    await copyTextToClipboard('Fail Text');
+    const toast = document.getElementById('toastBanner');
+    expect(toast?.textContent).toBe('Copy failed.');
+  });
+
+  it('formatAiMessageHtml handles plain text and empty string correctly', () => {
+    expect(formatAiMessageHtml('')).toBe('<p class="leading-relaxed"></p>');
+
+    const multiline = 'First line\nSecond line';
+    const html = formatAiMessageHtml(multiline);
+    expect(html).toContain('First line');
+    expect(html).toContain('Second line');
+  });
 });
