@@ -1,0 +1,795 @@
+<!-- Built with anti gravity By Vishnu Prasad -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Built with anti gravity By Vishnu Prasad -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroShield AI - Everyday Clean-Air Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+</head>
+<body class="min-h-screen overflow-x-hidden antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Toast Banner • Built with anti gravity By Vishnu Prasad -->
+  <div id="toastBanner" class="pointer-events-none fixed bottom-20 left-1/2 z-50 hidden -translate-x-1/2 whitespace-nowrap rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-lg md:bottom-5 md:left-auto md:right-5 md:translate-x-0"></div>
+
+  <!-- Top Header • Built with anti gravity By Vishnu Prasad -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <img id="headerBrandLogo" src="/src/assets/aeroshield-mark.png" alt="AeroShield AI logo" class="h-10 w-10 shrink-0 rounded-xl object-cover shadow-sm ring-1 ring-slate-200" />
+        <div class="min-w-0">
+          <h1 id="appTitle" class="truncate text-sm font-bold tracking-tight text-slate-900 sm:text-lg">AeroShield AI</h1>
+          <p id="appSubtitle" class="truncate text-[11px] text-slate-500 sm:text-xs">Simple Everyday Clean-Air Guide</p>
+        </div>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <!-- Language Switcher -->
+        <select id="langSelect" aria-label="Language" class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none">
+          <option value="en">EN • English</option>
+          <option value="hi">HI • हिन्दी</option>
+          <option value="kn">KN • ಕನ್ನಡ</option>
+          <option value="ta">TA • தமிழ்</option>
+          <option value="te">TE • తెలుగు</option>
+          <option value="bn">BN • বাংলা</option>
+          <option value="mr">MR • मराठी</option>
+        </select>
+
+        <!-- Desktop Navigation Tabs (6 Primary Tabs) • Built with anti gravity By Vishnu Prasad -->
+        <nav class="hidden items-center gap-1 rounded-xl bg-slate-100 p-1 md:flex" aria-label="Primary">
+          <button type="button" data-tab="overview" class="nav-tab tab-active flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold transition">
+            <i data-lucide="home" class="h-4 w-4"></i>
+            <span data-i18n="tabHome">Home</span>
+          </button>
+          <button type="button" data-tab="routine" class="nav-tab tab-inactive flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold transition">
+            <i data-lucide="clock" class="h-4 w-4"></i>
+            <span data-i18n="tabRoutine">Daily Routine</span>
+          </button>
+          <button type="button" data-tab="indoor" class="nav-tab tab-inactive flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold transition">
+            <i data-lucide="shield-check" class="h-4 w-4"></i>
+            <span data-i18n="tabChoices">Clean Choices</span>
+          </button>
+          <button type="button" data-tab="learn" class="nav-tab tab-inactive flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold transition">
+            <i data-lucide="book-open" class="h-4 w-4"></i>
+            <span data-i18n="tabLearn">Learn</span>
+          </button>
+          <button type="button" data-tab="community" class="nav-tab tab-inactive flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold transition">
+            <i data-lucide="users" class="h-4 w-4"></i>
+            <span data-i18n="tabCommunity">Community</span>
+          </button>
+          <button type="button" data-tab="about" class="nav-tab tab-inactive flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold transition">
+            <i data-lucide="sparkles" class="h-4 w-4"></i>
+            <span data-i18n="tabAbout">About</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-3 py-4 pb-24 sm:px-6 md:py-6 md:pb-8">
+
+    <!-- Sub-page Breadcrumb Header -->
+    <div id="subpageBreadcrumbBar" class="mb-5 hidden flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm sm:px-5">
+      <div class="flex items-center gap-3">
+        <button type="button" id="backHomeBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+          <span data-i18n="homeBtn">Home</span>
+        </button>
+        <div>
+          <h2 id="subpageTitle" class="text-sm font-bold text-slate-900 sm:text-base">Page Title</h2>
+          <p id="subpageContextPill" class="text-xs text-slate-500">Delhi NCR • AQI 333 • Inside 38 µg/m³</p>
+        </div>
+      </div>
+      <span id="routeHashBadge" class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-600">#/home</span>
+    </div>
+
+    <!-- Home Location & KPI Summary -->
+    <div id="homeHeroSection">
+      <section class="mb-4 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:mb-6 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex min-w-0 items-center gap-2">
+            <i data-lucide="map-pin" class="h-4 w-4 shrink-0 text-emerald-600"></i>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h2 id="profileHeading" data-i18n="profileHeading" class="text-xs font-bold text-slate-800 sm:text-sm">Your Location &amp; Home Setup</h2>
+                <span id="liveStatusPill" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600 sm:text-[11px]">Checking location...</span>
+              </div>
+              <p id="mobileProfileSummary" class="truncate text-[11px] text-slate-500 md:hidden">Delhi NCR • 163 µg/m³ • Kids &amp; Elderly</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="autoLocateBtn" class="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100">
+              <i data-lucide="locate-fixed" class="h-3.5 w-3.5"></i>
+              <span class="hidden sm:inline">Detect Location</span>
+              <span class="sm:hidden">Locate</span>
+            </button>
+            <button type="button" id="toggleProfileBtn" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 md:hidden">
+              <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5"></i>
+              <span id="toggleProfileText">Edit</span>
+            </button>
+            <button type="button" id="resetProfileBtn" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50">
+              <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
+              <span class="hidden sm:inline">Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="profileControlsPanel" class="mt-3 hidden space-y-3 border-t border-slate-100 pt-3 md:block">
+          <form id="liveCityForm" class="flex w-full items-center gap-2 md:max-w-md">
+            <input id="liveCityInput" type="text" placeholder="Search any city or town (e.g. Pune, Patna, Jaipur)..." class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none sm:text-sm" />
+            <button type="submit" id="fetchLiveBtn" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 sm:text-sm">
+              <i data-lucide="radio" class="h-3.5 w-3.5"></i>
+              <span data-i18n="liveFetchBtn">Check City</span>
+            </button>
+          </form>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div>
+              <label for="citySelect" class="mb-1 block text-xs font-semibold text-slate-600">Quick City Pick</label>
+              <select id="citySelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none">
+                <option value="delhi">Delhi NCR (163 µg/m³)</option>
+                <option value="ghaziabad">Ghaziabad (172 µg/m³)</option>
+                <option value="noida">Noida (166 µg/m³)</option>
+                <option value="kolkata">Kolkata (78 µg/m³)</option>
+                <option value="mumbai">Mumbai (48 µg/m³)</option>
+                <option value="chennai">Chennai (44 µg/m³)</option>
+                <option value="bengaluru">Bengaluru (39 µg/m³)</option>
+                <option value="chamarajanagar">Chamarajanagar (19 µg/m³)</option>
+                <option value="custom">Detected / Custom City</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="mb-1 flex items-center justify-between">
+                <label for="pmSlider" class="text-xs font-semibold text-slate-600">Outside PM2.5</label>
+                <span id="pmSliderValue" class="text-xs font-bold text-slate-900">163 µg/m³</span>
+              </div>
+              <input id="pmSlider" type="range" min="10" max="400" step="1" value="163" class="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-emerald-600" />
+            </div>
+
+            <div>
+              <label for="vulnSelect" class="mb-1 block text-xs font-semibold text-slate-600">Who Is at Home?</label>
+              <select id="vulnSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none">
+                <option value="kids_elderly">Kids &amp; Elderly Parents</option>
+                <option value="asthma">Asthma / Breathing Care</option>
+                <option value="general">Healthy Adults</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="commuteSelect" class="mb-1 block text-xs font-semibold text-slate-600">How Do You Travel?</label>
+              <select id="commuteSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none">
+                <option value="car">Petrol / Diesel Car</option>
+                <option value="twowheeler">Two-Wheeler / Scooter</option>
+                <option value="metro">Metro / Electric Bus</option>
+                <option value="wfh">Work / Study From Home</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cookingSelect" class="mb-1 block text-xs font-semibold text-slate-600">Kitchen &amp; Fuel</label>
+              <select id="cookingSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none">
+                <option value="lpg">LPG Gas Stove</option>
+                <option value="induction">Electric / Induction</option>
+                <option value="solid">Solid Fuel / Open Vent</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live KPI Strip -->
+      <section class="mb-5 grid grid-cols-2 gap-2.5 sm:gap-4 lg:mb-6 lg:grid-cols-4">
+        <div id="outdoorStatusCard" class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+          <div class="flex items-center justify-between gap-1">
+            <span data-i18n="kpiOutdoor" class="truncate text-[10px] font-semibold uppercase tracking-wider text-slate-500 sm:text-xs">Outside Air Today</span>
+            <span id="aqiBadge" class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold sm:text-xs">Very Poor</span>
+          </div>
+          <div class="mt-1.5 flex flex-wrap items-baseline gap-1.5 sm:mt-2 sm:gap-2">
+            <span id="outdoorAqiNum" class="text-2xl font-extrabold text-slate-900 sm:text-3xl">333</span>
+            <span id="outdoorPmLabel" class="text-[11px] font-medium text-slate-500 sm:text-xs">163 µg/m³</span>
+          </div>
+          <p id="outdoorHealthNote" class="mt-1 text-[11px] text-slate-600 sm:text-xs">2.7x above safe limit</p>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3 shadow-sm sm:p-4">
+          <div class="flex items-center justify-between gap-1">
+            <span data-i18n="kpiIndoor" class="truncate text-[10px] font-semibold uppercase tracking-wider text-emerald-800 sm:text-xs">Inside Your Home</span>
+            <i data-lucide="home" class="h-3.5 w-3.5 shrink-0 text-emerald-600 sm:h-4 sm:w-4"></i>
+          </div>
+          <div class="mt-1.5 flex items-baseline gap-1.5 sm:mt-2">
+            <span id="indoorPmNum" class="text-2xl font-extrabold text-emerald-950 sm:text-3xl">38</span>
+            <span class="text-[11px] font-semibold text-emerald-700 sm:text-xs">µg/m³</span>
+          </div>
+          <p id="indoorCategoryNote" class="mt-1 text-[11px] font-medium text-emerald-800 sm:text-xs">Satisfactory • -77% cleaner</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+          <div class="flex items-center justify-between gap-1">
+            <span data-i18n="kpiExposure" class="truncate text-[10px] font-semibold uppercase tracking-wider text-slate-500 sm:text-xs">Pollution Cut</span>
+            <i data-lucide="trending-down" class="h-3.5 w-3.5 shrink-0 text-sky-600 sm:h-4 sm:w-4"></i>
+          </div>
+          <div class="mt-1.5 flex flex-wrap items-baseline gap-1.5 sm:mt-2">
+            <span id="exposureDropNum" class="text-2xl font-extrabold text-slate-900 sm:text-3xl">82%</span>
+            <span class="text-[11px] font-medium text-slate-500 sm:text-xs">less inhaled</span>
+          </div>
+          <p id="exposureDetailNote" class="mt-1 text-[11px] text-slate-600 sm:text-xs">From your clean choices</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+          <div class="flex items-center justify-between gap-1">
+            <span data-i18n="kpiCo2" class="truncate text-[10px] font-semibold uppercase tracking-wider text-slate-500 sm:text-xs">Emissions Saved</span>
+            <i data-lucide="leaf" class="h-3.5 w-3.5 shrink-0 text-emerald-600 sm:h-4 sm:w-4"></i>
+          </div>
+          <div class="mt-1.5 flex flex-wrap items-baseline gap-1.5 sm:mt-2">
+            <span id="co2SavedNum" class="text-2xl font-extrabold text-slate-900 sm:text-3xl">18.4</span>
+            <span class="text-[11px] font-medium text-slate-500 sm:text-xs">kg CO₂e / week</span>
+          </div>
+          <p id="co2DetailNote" class="mt-1 text-[11px] text-slate-600 sm:text-xs">Less street smoke</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 1: HOME • Built with anti gravity By Vishnu Prasad -->
+    <section id="tab-overview" class="tab-panel grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+      <!-- Left: 24-Hr Timeline + Plain-English Home Comparison -->
+      <div class="flex min-w-0 flex-col gap-5 lg:col-span-7 lg:gap-6">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 data-i18n="timelineTitle" class="text-sm font-bold text-slate-900">Today's 24-Hour AQI Timeline</h3>
+              <p id="diurnalSubtitle" class="text-xs text-slate-500">Shows when outdoor smog peaks and the cleanest hours to open windows or step out.</p>
+            </div>
+            <span id="timelineSourceBadge" class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">24-Hr Forecast</span>
+          </div>
+          <div class="relative h-56 sm:h-64">
+            <canvas id="diurnalChart"></canvas>
+          </div>
+          <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5 text-xs text-emerald-950">
+              <span class="font-bold">Best Fresh-Air Window:</span> <span id="safestWindowLabel">3:00 PM (~111 µg/m³)</span>
+            </div>
+            <div class="rounded-xl border border-rose-200 bg-rose-50/70 p-2.5 text-xs text-rose-950">
+              <span class="font-bold">Peak Smog Hour:</span> <span id="peakWindowLabel">6:00 AM (~220 µg/m³)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <div class="mb-3">
+            <h3 data-i18n="chartTitle" class="text-sm font-bold text-slate-900">Your Home Air vs. Safe Limit</h3>
+            <p class="text-xs text-slate-500">Lower numbers mean cleaner, safer breathing air (µg/m³)</p>
+          </div>
+          <div class="relative h-52 sm:h-56">
+            <canvas id="benchmarkChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Everyday Clean-Air Helper + Top 3 Moves -->
+      <div class="flex min-w-0 flex-col gap-5 lg:col-span-5 lg:gap-6">
+        <div class="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 sm:px-5 sm:py-4">
+            <div class="flex items-center gap-2.5">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                <i data-lucide="bot" class="h-4 w-4"></i>
+              </div>
+              <div>
+                <h3 data-i18n="advisorTitle" class="text-sm font-bold text-slate-900">Clean-Air Helper</h3>
+                <p data-i18n="advisorSub" class="text-[11px] text-slate-500 sm:text-xs">Ask everyday questions in simple words • Not medical advice</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="speakLastBtn" class="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200">
+                <i data-lucide="volume-2" class="h-3.5 w-3.5 text-sky-600"></i>
+                <span data-i18n="speakBtn">Listen</span>
+              </button>
+              <button type="button" id="refreshBriefBtn" class="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200">
+                <i data-lucide="sparkles" class="h-3.5 w-3.5 text-emerald-600"></i>
+                <span class="hidden sm:inline">Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="chatMessages" class="chat-scroll flex-1 space-y-3 overflow-y-auto p-4 sm:p-5" style="max-height: 300px; min-height: 200px;"></div>
+
+          <div class="rounded-b-2xl border-t border-slate-100 bg-slate-50/70 p-3 sm:p-4">
+            <div class="mb-2.5 flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+              <button type="button" data-prompt="Plan today's safe family schedule" class="quick-prompt shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-medium text-slate-700 transition hover:border-emerald-400 hover:text-emerald-800 sm:text-xs">Safe schedule</button>
+              <button type="button" data-prompt="Real indoor air protections without jugaad" class="quick-prompt shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-medium text-slate-700 transition hover:border-emerald-400 hover:text-emerald-800 sm:text-xs">Clean home tips</button>
+              <button type="button" data-prompt="What is the impact of switching my commute?" class="quick-prompt shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-medium text-slate-700 transition hover:border-emerald-400 hover:text-emerald-800 sm:text-xs">Commute impact</button>
+              <button type="button" data-prompt="When is it safest to ventilate my home?" class="quick-prompt shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-medium text-slate-700 transition hover:border-emerald-400 hover:text-emerald-800 sm:text-xs">Open windows?</button>
+            </div>
+            <form id="chatForm" class="flex items-center gap-2">
+              <button type="button" id="voiceMicBtn" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100" title="Ask by voice">
+                <i data-lucide="mic" class="h-4 w-4"></i>
+              </button>
+              <input id="chatInput" type="text" placeholder="Ask about walks, masks, cooking, purifiers..." class="h-10 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none" />
+              <button type="submit" class="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 text-sm font-semibold text-white transition hover:bg-slate-800 sm:px-4">
+                <span data-i18n="askAiBtn" class="hidden sm:inline">Ask</span>
+                <i data-lucide="send" class="h-4 w-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <h3 class="mb-3 text-sm font-bold text-slate-900">Best 3 Steps You Can Take Today</h3>
+          <div id="topMovesList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: DAILY ROUTINE • Built with anti gravity By Vishnu Prasad -->
+    <section id="tab-routine" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 data-i18n="scheduleTitle" class="text-base font-bold text-slate-900">Low-Emission Daily Routine</h3>
+            <p id="routineSubtitle" class="text-xs text-slate-500">Simple hour-by-hour routine adapted for your city and family</p>
+          </div>
+          <span class="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-semibold text-emerald-800">Auto-updates with your AQI</span>
+        </div>
+        <div id="routineTimeline" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: CLEAN CHOICES • Built with anti gravity By Vishnu Prasad -->
+    <section id="tab-indoor" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 lg:col-span-6">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <h3 data-i18n="hacksTitle" class="text-sm font-bold text-slate-900">Real Indoor Air Protections (No Jugaad)</h3>
+              <p class="text-xs text-slate-500">Proven, reliable safeguards—no wet towels or DIY gimmicks</p>
+            </div>
+            <span id="activeHacksCount" class="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">3 active</span>
+          </div>
+          <div id="hacksContainer" class="space-y-3"></div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 lg:col-span-6">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <h3 data-i18n="altsTitle" class="text-sm font-bold text-slate-900">Tailored Sustainable Alternatives</h3>
+              <p id="tailoredAltsSub" class="text-xs text-slate-500">Matched to your city, travel, and kitchen setup</p>
+            </div>
+            <span id="activeAltsCount" class="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800">3 active</span>
+          </div>
+          <div id="altsContainer" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Clear Direct Impact Explainer -->
+      <div class="rounded-2xl border border-slate-900 bg-slate-900 p-5 text-white shadow-sm sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 data-i18n="impactTitle" class="text-base font-bold text-emerald-400">Direct Impact of Your Choices</h3>
+            <p class="mt-0.5 text-xs text-slate-300">Here is exactly what your active protections and habits achieve in plain numbers:</p>
+          </div>
+          <span id="impactCityBadge" class="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-emerald-300">Delhi NCR</span>
+        </div>
+
+        <div id="impactSummaryBox" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+        <div class="mt-4 rounded-xl border border-slate-800 bg-slate-800/60 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">How Each Choice Helps You Directly</p>
+          <ul id="impactChoiceReasons" class="mt-2.5 grid grid-cols-1 gap-2 text-xs text-slate-200 md:grid-cols-2"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: LEARN • Built with anti gravity By Vishnu Prasad -->
+    <section id="tab-learn" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <div class="mb-2 flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-100 text-rose-700"><i data-lucide="microscope" class="h-4 w-4"></i></span>
+            <h3 data-i18n="learnPmTitle" class="text-sm font-bold text-slate-900">What Is PM2.5 &amp; Why It Matters</h3>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-600">
+            PM2.5 are tiny invisible dust and smoke particles 20–30 times thinner than a single human hair. Because they are so small, they slip past your nose and throat straight into your lungs and bloodstream—triggering coughing, asthma flare-ups, and long-term heart strain.
+          </p>
+          <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-xl bg-emerald-50 p-3">
+              <p class="font-bold text-emerald-900">WHO Safe 24-Hr Limit</p>
+              <p class="text-base font-extrabold text-emerald-700">15 µg/m³</p>
+            </div>
+            <div class="rounded-xl bg-amber-50 p-3">
+              <p class="font-bold text-amber-900">India Safe 24-Hr Limit</p>
+              <p class="text-base font-extrabold text-amber-700">60 µg/m³</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <div class="mb-2 flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-700"><i data-lucide="cloud-fog" class="h-4 w-4"></i></span>
+            <h3 data-i18n="learnInversionTitle" class="text-sm font-bold text-slate-900">Why Smog Peaks at Night &amp; Morning</h3>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-600">
+            On cold winter nights, ground air cools fast while warmer air sits above it like a lid (<span class="font-semibold text-slate-800">thermal inversion</span>). All traffic fumes, dust, and wood smoke stay trapped at human height until afternoon sun warms the air.
+          </p>
+          <div class="mt-3 rounded-xl bg-slate-50 p-3 text-xs text-slate-700">
+            <span class="font-bold text-slate-900">Simple Rule:</span> Keep windows shut during 6–10 AM &amp; evening smoke hours; open them briefly during 1–3:30 PM.
+          </div>
+        </div>
+      </div>
+
+      <!-- Simple AQI Color Guide -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <h3 class="text-sm font-bold text-slate-900">How to Read India's AQI Numbers at a Glance</h3>
+        <div class="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-3 lg:grid-cols-6">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-2.5"><p class="font-bold text-emerald-900">0–50 Good</p><p class="mt-0.5 text-[11px] text-emerald-700">Clean air for everyone</p></div>
+          <div class="rounded-xl border border-lime-200 bg-lime-50 p-2.5"><p class="font-bold text-lime-900">51–100 Satisfactory</p><p class="mt-0.5 text-[11px] text-lime-700">Mild discomfort for sensitive</p></div>
+          <div class="rounded-xl border border-amber-200 bg-amber-50 p-2.5"><p class="font-bold text-amber-900">101–200 Moderate</p><p class="mt-0.5 text-[11px] text-amber-700">Caution for asthma &amp; elderly</p></div>
+          <div class="rounded-xl border border-orange-200 bg-orange-50 p-2.5"><p class="font-bold text-orange-900">201–300 Poor</p><p class="mt-0.5 text-[11px] text-orange-700">Wear N95; avoid jogs</p></div>
+          <div class="rounded-xl border border-rose-200 bg-rose-50 p-2.5"><p class="font-bold text-rose-900">301–400 Very Poor</p><p class="mt-0.5 text-[11px] text-rose-700">Stay indoors; run HEPA</p></div>
+          <div class="rounded-xl border border-red-900 bg-red-900 p-2.5 text-white"><p class="font-bold">401+ Severe</p><p class="mt-0.5 text-[11px] text-red-100">Affects even healthy adults</p></div>
+        </div>
+      </div>
+
+      <!-- Proven Solutions (Not Jugaad) -->
+      <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 shadow-sm sm:p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 data-i18n="solutionsTitle" class="text-sm font-bold text-slate-900">What Actually Works (Not Gimmicks)</h3>
+            <p class="text-xs text-slate-600">Clear science-backed actions for real families</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5">
+            <div>
+              <p class="text-xs font-bold text-slate-900">1. Certified True HEPA Purifiers Over DIY Hacks</p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">Wet cloths or cardboard fans do not block 0.3 µm soot. A sealed True HEPA H13 purifier traps 99.97% of fine particles silently overnight for healthy sleep.</p>
+            </div>
+            <button type="button" data-jump="indoor" class="learn-jump-btn mt-3 self-start rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800">See Indoor Protections →</button>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5">
+            <div>
+              <p class="text-xs font-bold text-slate-900">2. Clean Cooking &amp; Damp Mopping</p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">Use an exhaust fan + pan lids while frying, boil water in an electric kettle, wet-mop instead of dry sweeping, and skip incense on polluted days.</p>
+            </div>
+            <button type="button" data-jump="routine" class="learn-jump-btn mt-3 self-start rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800">View Daily Routine →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <h3 data-i18n="mythTitle" class="text-sm font-bold text-slate-900">Common Myths vs. Reality (Tap to Check)</h3>
+        <p class="mb-3 text-xs text-slate-500">Tap any card to see what actually keeps your family safe</p>
+        <div id="mythGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 data-i18n="quizTitle" class="text-sm font-bold text-slate-900">Quick 3-Question Family Check</h3>
+            <p class="text-xs text-slate-500">Check your family’s clean-air readiness</p>
+          </div>
+          <span id="quizScoreBadge" class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Score: 0 / 3</span>
+        </div>
+        <div id="quizContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: COMMUNITY • Built with anti gravity By Vishnu Prasad -->
+    <section id="tab-community" class="tab-panel hidden space-y-5">
+      <!-- Verified NGO & Citizen Work from X, Reddit & YouTube -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 data-i18n="ngoFeedTitle" class="text-base font-bold text-slate-900">NGO &amp; Citizen Clean-Air Work (X, Reddit, YouTube)</h3>
+            <p class="mt-0.5 text-xs text-slate-500">Follow real Indian clean-air NGOs, doctor initiatives, and local neighbourhood discussions.</p>
+          </div>
+          <div id="ngoPlatformFilters" class="flex flex-wrap gap-1.5">
+            <button type="button" data-platform="all" class="ngo-filter-btn rounded-full bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition">All Apps</button>
+            <button type="button" data-platform="x" class="ngo-filter-btn rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">X (Twitter)</button>
+            <button type="button" data-platform="reddit" class="ngo-filter-btn rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">Reddit</button>
+            <button type="button" data-platform="youtube" class="ngo-filter-btn rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">YouTube</button>
+          </div>
+        </div>
+
+        <div id="ngoLiveSearchStrip" class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/50 px-3.5 py-2.5 text-xs">
+          <span class="font-semibold text-emerald-950">Explore live posts for <span id="ngoCityNameLabel" class="font-extrabold">Delhi NCR</span>:</span>
+          <div id="ngoCitySearchLinks" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="ngoFeedGrid" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+
+      <!-- Personalized Clean-Air & Tree-Planting Pledge Card -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="space-y-4 lg:col-span-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                <i data-lucide="award" class="h-3.5 w-3.5"></i>
+                <span>1080×1080 Certificate</span>
+              </span>
+              <h3 class="mt-2 text-base font-bold text-slate-900">Create Your Clean-Air &amp; Tree Pledge Card</h3>
+              <p class="mt-1 text-xs text-slate-500">Celebrate a birthday, baby birth day, or clean-air commitment with a shareable photo certificate.</p>
+            </div>
+
+            <div>
+              <label for="pledgeFullNameInput" class="mb-1.5 block text-xs font-semibold text-slate-700">Full Name <span class="text-rose-600">*</span></label>
+              <input id="pledgeFullNameInput" type="text" maxlength="60" placeholder="Enter your full name (e.g. Ananya Rao)" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none" />
+              <p id="pledgeNameError" class="mt-1 hidden text-[11px] font-semibold text-rose-600">Please enter your full name to personalize the certificate.</p>
+            </div>
+
+            <div>
+              <span class="mb-1.5 block text-xs font-semibold text-slate-700">Your Photo <span class="font-normal text-slate-400">(Optional — reserves a prominent frame on the card)</span></span>
+              <input id="pledgePhotoInput" type="file" accept="image/*" class="hidden" />
+              <div id="pledgePhotoDropzone" class="flex flex-col gap-3 rounded-2xl border-2 border-dashed border-emerald-200 bg-emerald-50/30 p-3.5 transition hover:border-emerald-400 hover:bg-emerald-50/60 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
+                <button type="button" id="pledgePhotoThumbWrap" class="flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-1 self-center overflow-hidden rounded-2xl border-2 border-dashed border-slate-300 bg-white text-slate-400 shadow-sm transition hover:border-emerald-400 sm:h-28 sm:w-28 sm:self-auto" aria-label="Click to insert photo">
+                  <i data-lucide="camera" class="h-7 w-7"></i>
+                  <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Photo Slot</span>
+                </button>
+                <div class="min-w-0 flex-1 text-center sm:text-left">
+                  <p id="pledgePhotoStatusText" class="truncate text-xs font-bold text-slate-800 sm:text-sm">Add your photo to the certificate</p>
+                  <p class="mt-0.5 text-[11px] leading-relaxed text-slate-600">Drop a birthday, newborn baby, or tree-planting photo here — or click <span class="font-semibold text-emerald-800">Insert Image</span>.</p>
+                  <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                    <button type="button" id="insertPledgePhotoBtn" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-800">
+                      <i data-lucide="image-plus" class="h-4 w-4"></i>
+                      <span>Insert Image</span>
+                    </button>
+                    <button type="button" id="removePledgePhotoBtn" class="hidden inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50" aria-label="Remove inserted photo">
+                      <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span class="mb-2 block text-xs font-semibold text-slate-700">Choose Your Clean-Air Pledge</span>
+              <div id="pledgeChipList" class="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Clean-Air Pledge Options"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-[11px] text-slate-600">
+              <span>Live Snapshot Included:</span>
+              <span id="pledgeTelemetryPreview" class="font-bold text-slate-800">Delhi NCR • -82% Exposure • 18.4 kg CO₂e/wk</span>
+            </div>
+
+            <button type="button" id="generatePledgeBtn" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-800 sm:text-sm">
+              <i data-lucide="sparkles" class="h-4 w-4"></i>
+              <span>Generate Pledge Certificate</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col items-center justify-center lg:col-span-6">
+            <div id="pledgePreviewPlaceholder" class="flex h-full min-h-[280px] w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 p-6 text-center">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+                <i data-lucide="award" class="h-6 w-6"></i>
+              </div>
+              <p class="mt-3 text-sm font-bold text-slate-800">Certificate Preview</p>
+              <p class="mt-1 max-w-xs text-xs text-slate-500">Enter your full name, insert an optional photo, pick a pledge, and click <span class="font-semibold text-slate-700">Generate Pledge Certificate</span>.</p>
+            </div>
+
+            <div id="pledgePreviewContainer" class="hidden w-full max-w-md space-y-3">
+              <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-md">
+                <img id="pledgePreviewImg" alt="Generated Clean-Air Pledge Certificate" class="block h-auto w-full" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="downloadPledgeBtn" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800">
+                  <i data-lucide="download" class="h-4 w-4"></i>
+                  <span>Download PNG</span>
+                </button>
+                <button type="button" id="sharePledgeBtn" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-800">
+                  <i data-lucide="share-2" class="h-4 w-4"></i>
+                  <span>Share Card</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collective Neighborhood Multiplier -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 data-i18n="commTitle" class="text-base font-bold text-slate-900">Neighborhood Clean-Air Impact</h3>
+            <p class="text-xs text-slate-500">See how much pollution disappears when apartments or streets act together.</p>
+          </div>
+          <div class="w-full sm:w-64">
+            <div class="mb-1 flex justify-between text-xs font-semibold text-slate-700">
+              <span>Participating Homes</span>
+              <span id="communityCountVal" class="font-bold text-emerald-700">120 homes</span>
+            </div>
+            <input id="communitySlider" type="range" min="10" max="500" step="10" value="120" class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-emerald-600" />
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+            <p class="text-xs font-semibold text-emerald-800">Weekly Emissions Saved</p>
+            <p id="commCo2Total" class="mt-1 text-2xl font-extrabold text-emerald-950">2,208 kg</p>
+            <p class="mt-1 text-xs text-emerald-700">Equal to taking ~145 petrol trips off local roads daily</p>
+          </div>
+          <div class="rounded-xl border border-sky-200 bg-sky-50 p-4">
+            <p class="text-xs font-semibold text-sky-800">Neighbors Breathing Cleaner Air</p>
+            <p id="commPeopleProtected" class="mt-1 text-2xl font-extrabold text-sky-950">480 people</p>
+            <p class="mt-1 text-xs text-sky-700">Children, seniors &amp; families protected indoors</p>
+          </div>
+          <div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
+            <p class="text-xs font-semibold text-amber-800">Leaf Burning Prevented</p>
+            <p id="commWasteDiverted" class="mt-1 text-2xl font-extrabold text-amber-950">600 kg/wk</p>
+            <p class="mt-1 text-xs text-amber-700">Composted safely instead of smoked on streets</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2" id="communityPledgesGrid"></div>
+    </section>
+
+    <!-- PAGE 6: ABOUT • Built with anti gravity By Vishnu Prasad -->
+    <section id="tab-about" class="tab-panel hidden space-y-6">
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="grid grid-cols-1 items-center gap-6 p-5 sm:p-8 lg:grid-cols-12">
+          <div class="space-y-4 lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              <span>Open Clean-Air Initiative for Everyday Indian Families</span>
+            </div>
+            <h3 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">About AeroShield AI</h3>
+            <p class="text-sm leading-relaxed text-slate-600">
+              AeroShield AI translates complex urban air-pollution telemetry into practical, everyday protection for Indian homes. Instead of overwhelming dashboards or unscientific "jugaad" tips, it shows live local PM2.5 trends, the cleanest hours to open windows, non-jugaad indoor filtering choices, commuter emission cuts, and verified NGO work in seven Indian languages.
+            </p>
+            <div class="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-3">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <p class="text-xs font-bold text-slate-900">Live Local AQI</p>
+                <p class="mt-0.5 text-[11px] text-slate-600">Auto-detects your town/city with 24-hour Open-Meteo PM2.5 curves.</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <p class="text-xs font-bold text-slate-900">Evidence-Backed</p>
+                <p class="mt-0.5 text-[11px] text-slate-600">Grounded in CPCB NAQI breakpoints and WHO 2021 air guidelines.</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <p class="text-xs font-bold text-slate-900">7 Indian Languages</p>
+                <p class="mt-0.5 text-[11px] text-slate-600">English, Hindi, Kannada, Tamil, Telugu, Bengali &amp; Marathi.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-center rounded-2xl border border-slate-100 bg-slate-950 p-5 text-center shadow-inner lg:col-span-5">
+            <img src="/src/assets/aeroshield-banner.png" alt="AeroShield AI official wordmark logo" class="max-h-40 w-auto rounded-xl object-contain" />
+            <p class="mt-3 text-xs font-medium text-slate-300">Clean air literacy, safer routines &amp; community action</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7">
+          <div class="mb-3 flex items-center gap-2.5">
+            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+              <i data-lucide="shield-check" class="h-4 w-4"></i>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900 sm:text-base">How AeroShield AI Works</h4>
+          </div>
+          <ul class="space-y-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600"></span>
+              <span><strong class="text-slate-900">Air Quality &amp; Exposure Model:</strong> Computes CPCB NAQI sub-index values from ambient PM2.5 (µg/m³), estimates indoor concentrations after verified HEPA H13 filtration, kitchen exhaust, sealing, and wet mopping, and highlights peak vs. cleanest ventilation hours.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600"></span>
+              <span><strong class="text-slate-900">AI + Offline Clean-Air Helper:</strong> Combines live Google Gemini responses (grounded in your household profile &amp; language) with a fast offline advisor and natural female voice readout.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600"></span>
+              <span><strong class="text-slate-900">Tree &amp; Clean-Air Pledge Studio:</strong> Generates 1080×1080 shareable PNG certificates with personal photos locally in the browser canvas—no photos are ever uploaded to external servers.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-5 shadow-sm sm:p-6 lg:col-span-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+              <i data-lucide="award" class="h-3.5 w-3.5"></i>
+              <span>Built By</span>
+            </span>
+            <h4 class="mt-3 text-xl font-extrabold text-slate-900">Vishnu Prasad</h4>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              Designer &amp; developer behind AeroShield AI—building accessible climate, health, and everyday utility tools for Indian communities.
+            </p>
+          </div>
+          <div class="mt-5 space-y-2.5">
+            <a id="aboutPortfolioLink" href="http://vishnuprasadkj.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-between gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800 sm:text-sm">
+              <span>Visit • vishnuprasadkj.vercel.app</span>
+              <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-emerald-400"></i>
+            </a>
+            <button type="button" data-tab="overview" class="about-nav-trigger inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">
+              <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+              <span>Back to Live AQI Dashboard</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER • Built with anti gravity By Vishnu Prasad -->
+    <footer class="mt-10 rounded-2xl border border-slate-200 bg-white px-4 py-5 shadow-sm sm:px-6">
+      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div class="flex items-center gap-2.5">
+          <img id="footerBrandLogo" src="/src/assets/aeroshield-mark.png" alt="AeroShield AI logo" class="h-9 w-9 shrink-0 rounded-lg object-cover shadow-sm ring-1 ring-slate-200" />
+          <div>
+            <p class="text-xs font-bold text-slate-900">AeroShield AI</p>
+            <p data-i18n="footerTag" class="text-[11px] text-slate-500">Practical clean-air guidance for everyday families</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <div class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <svg viewBox="0 0 24 24" class="h-4 w-4 text-sky-600 fill-none stroke-current" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"/></svg>
+            <span class="text-[11px] font-bold text-slate-700">WHO AQG 2021</span>
+          </div>
+          <div class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <svg viewBox="0 0 24 24" class="h-4 w-4 text-emerald-600 fill-none stroke-current" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+            <span class="text-[11px] font-bold text-slate-700">CPCB NAQI</span>
+          </div>
+          <div class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <svg viewBox="0 0 24 24" class="h-4 w-4 text-teal-600 fill-none stroke-current" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span class="text-[11px] font-bold text-slate-700">True HEPA H13</span>
+          </div>
+          <div class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <svg viewBox="0 0 24 24" class="h-4 w-4 text-amber-600 fill-none stroke-current" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+            <span class="text-[11px] font-bold text-slate-700">Open-Meteo Live</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-col items-center justify-between gap-2.5 border-t border-slate-100 pt-3.5 sm:flex-row">
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-600">
+          <span>Built with anti gravity by <strong class="font-bold text-slate-900">Vishnu Prasad</strong></span>
+          <span class="text-slate-300" aria-hidden="true">•</span>
+          <a id="footerPortfolioLink" href="http://vishnuprasadkj.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-emerald-700 transition hover:text-emerald-800 hover:underline">
+            <span>Portfolio • vishnuprasadkj.vercel.app</span>
+            <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+          </a>
+        </div>
+        <button type="button" id="footerAboutBtn" data-tab="about" class="about-nav-trigger inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100">
+          <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+          <span>About AeroShield AI</span>
+        </button>
+      </div>
+
+      <div class="mt-3 border-t border-slate-100 pt-2.5 text-center text-[11px] font-medium text-slate-500">
+        Disclaimer: AeroShield AI provides general air-quality guidance and not medical diagnosis. Consult a doctor if breathing difficulty occurs.
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fixed Mobile Bottom Navigation Bar (5 Everyday Tabs) -->
+  <nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white/95 py-1.5 backdrop-blur-md md:hidden" aria-label="Mobile Navigation">
+    <button type="button" data-tab="overview" class="mob-nav-tab mob-tab-active flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold">
+      <i data-lucide="home" class="h-4 w-4"></i>
+      <span data-i18n="mobHome">Home</span>
+    </button>
+    <button type="button" data-tab="routine" class="mob-nav-tab mob-tab-inactive flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold">
+      <i data-lucide="clock" class="h-4 w-4"></i>
+      <span data-i18n="mobRoutine">Routine</span>
+    </button>
+    <button type="button" data-tab="indoor" class="mob-nav-tab mob-tab-inactive flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold">
+      <i data-lucide="shield-check" class="h-4 w-4"></i>
+      <span data-i18n="mobChoices">Choices</span>
+    </button>
+    <button type="button" data-tab="learn" class="mob-nav-tab mob-tab-inactive flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold">
+      <i data-lucide="book-open" class="h-4 w-4"></i>
+      <span data-i18n="mobLearn">Learn</span>
+    </button>
+    <button type="button" data-tab="community" class="mob-nav-tab mob-tab-inactive flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold">
+      <i data-lucide="users" class="h-4 w-4"></i>
+      <span data-i18n="mobGroup">NGOs</span>
+    </button>
+  </nav>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

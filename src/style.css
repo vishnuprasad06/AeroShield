@@ -1,0 +1,44 @@
+/** Built with anti gravity By Vishnu Prasad */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+}
+
+.tab-active {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+.tab-inactive {
+  background-color: transparent;
+  color: #475569;
+}
+
+.tab-inactive:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.mob-tab-active {
+  color: #059669;
+}
+
+.mob-tab-inactive {
+  color: #64748b;
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
