@@ -62,7 +62,12 @@ const QUALITY_HINTS = ['natural', 'online', 'neural', 'google', 'premium', 'enha
 
 function hasAnyHint(text: string, hints: readonly string[]): boolean {
   const lower = text.toLowerCase();
-  return hints.some(h => lower.includes(h));
+  return hints.some(h => {
+    if (h === 'male') {
+      return /(?:^|[^a-z])male(?:[^a-z]|$)/.test(lower);
+    }
+    return lower.includes(h);
+  });
 }
 
 export function formatTextForElegantSpeech(rawText: string): string {
